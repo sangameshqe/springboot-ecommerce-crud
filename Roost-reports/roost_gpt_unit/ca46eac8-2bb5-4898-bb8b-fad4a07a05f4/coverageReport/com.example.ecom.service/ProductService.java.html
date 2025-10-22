@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProductService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Spring Boot E-commerce CRUD</a> &gt; <a href="index.source.html" class="el_package">com.example.ecom.service</a> &gt; <span class="el_source">ProductService.java</span></div><h1>ProductService.java</h1><pre class="source lang-java linenums">package com.example.ecom.service;
+
+import com.example.ecom.model.Product;
+import com.example.ecom.repository.ProductRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
+
+@Service
+public class ProductService {
+    private final ProductRepository repo;
+
+<span class="fc" id="L14">    public ProductService(ProductRepository repo) {</span>
+<span class="fc" id="L15">        this.repo = repo;</span>
+<span class="fc" id="L16">    }</span>
+
+    public List&lt;Product&gt; findAll() {
+<span class="fc" id="L19">        return repo.findAll();</span>
+    }
+
+    public Optional&lt;Product&gt; findById(Long id) {
+<span class="nc" id="L23">        return repo.findById(id);</span>
+    }
+
+    public Product create(Product product) {
+<span class="nc" id="L27">        product.setId(null);</span>
+<span class="nc" id="L28">        return repo.save(product);</span>
+    }
+
+    public Optional&lt;Product&gt; update(Long id, Product product) {
+<span class="nc" id="L32">        return repo.findById(id).map(existing -&gt; {</span>
+<span class="nc" id="L33">            existing.setName(product.getName());</span>
+<span class="nc" id="L34">            existing.setDescription(product.getDescription());</span>
+<span class="nc" id="L35">            existing.setPrice(product.getPrice());</span>
+<span class="nc" id="L36">            existing.setStock(product.getStock());</span>
+<span class="nc" id="L37">            return repo.save(existing);</span>
+        });
+    }
+
+    public boolean delete(Long id) {
+<span class="nc" id="L42">        return repo.findById(id).map(p -&gt; {</span>
+<span class="nc" id="L43">            repo.deleteById(id);</span>
+<span class="nc" id="L44">            return true;</span>
+<span class="nc" id="L45">        }).orElse(false);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>
