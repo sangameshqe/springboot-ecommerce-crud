@@ -1,0 +1,37 @@
+[
+  {
+    "username": "testuser",
+    "email": "test@example.com",
+    "userId": 12345,
+    "statusCode": 200,
+    "scenario": "OK"
+  },
+  {
+    "username": "",
+    "email": "invalid-email",
+    "userId": -999,
+    "statusCode": 400,
+    "scenario": "Bad Request"
+  },
+  {
+    "username": "admin",
+    "email": "admin@test.com",
+    "userId": 1,
+    "statusCode": 201,
+    "scenario": "Created"
+  },
+  {
+    "username": "testuser",
+    "email": "test@example.com",
+    "userId": 12345,
+    "statusCode": 401,
+    "scenario": "Unauthorized"
+  },
+  {
+    "username": null,
+    "email": "test@example.com",
+    "userId": 99999,
+    "statusCode": 422,
+    "scenario": "Unprocessable Entity"
+  }
+]

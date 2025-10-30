@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "statusCode": 200,
+    "scenario": "OK"
+  },
+  {
+    "id": 2,
+    "statusCode": 400,
+    "scenario": "Invalid Input"
+  },
+  {
+    "id": 3,
+    "statusCode": 201,
+    "scenario": "OK"
+  },
+  {
+    "id": 4,
+    "statusCode": 404,
+    "scenario": "Not Found"
+  }
+]
